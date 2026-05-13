@@ -39,7 +39,7 @@ flask-mixed-providers/
   FIXTURE.md                        # This file
 ```
 
-15 source files (.py) under `src/`.
+14 source files (.py) under `src/`.
 
 ## Expected detections (summary)
 
