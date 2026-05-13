@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "fixtureSlug": "langchain-openai",
+  "endpoints": [
+    {
+      "file": "src/libs/langchain-openai/src/embeddings.ts",
+      "function": "embeddingWithRetry",
+      "line": 252,
+      "provider": "openai",
+      "method": "embeddings.create",
+      "must_detect": true,
+      "notes": "OpenAIEmbeddings leaf SDK call inside async retry wrapper."
+    },
+    {
+      "file": "src/libs/langchain-openai/src/llms.ts",
+      "function": "completionWithRetry",
+      "line": 450,
+      "provider": "openai",
+      "method": "completions.create",
+      "must_detect": true,
+      "notes": "Legacy text completions endpoint (OpenAI class)."
+    },
+    {
+      "file": "src/libs/langchain-openai/src/azure/embeddings.ts",
+      "function": "embeddingWithRetry",
+      "line": 126,
+      "provider": "openai",
+      "method": "embeddings.create",
+      "must_detect": true,
+      "notes": "AzureOpenAIEmbeddings — same OpenAI SDK shape, Azure endpoint resolution."
+    },
+    {
+      "file": "src/libs/langchain-openai/src/chat_models/completions.ts",
+      "function": "completionWithRetry",
+      "line": 465,
+      "provider": "openai",
+      "method": "chat.completions.parse",
+      "must_detect": true,
+      "notes": "Structured-output parse variant; same wire endpoint as chat.completions.create."
+    },
+    {
+      "file": "src/libs/langchain-openai/src/chat_models/completions.ts",
+      "function": "completionWithRetry",
+      "line": 470,
+      "provider": "openai",
+      "method": "chat.completions.create",
+      "must_detect": true,
+      "notes": "ChatOpenAICompletions leaf SDK call."
+    },
+    {
+      "file": "src/libs/langchain-openai/src/chat_models/responses.ts",
+      "function": "completionWithRetry",
+      "line": 300,
+      "provider": "openai",
+      "method": "responses.parse",
+      "must_detect": true,
+      "notes": "Responses API parse variant for json_schema responses."
+    },
+    {
+      "file": "src/libs/langchain-openai/src/chat_models/responses.ts",
+      "function": "completionWithRetry",
+      "line": 302,
+      "provider": "openai",
+      "method": "responses.create",
+      "must_detect": true,
+      "notes": "Responses API leaf SDK call."
+    },
+    {
+      "file": "src/libs/langchain-openai/src/chat_models/base.ts",
+      "function": "moderateContent",
+      "line": 917,
+      "provider": "openai",
+      "method": "moderations.create",
+      "must_detect": true,
+      "notes": "Content moderation leaf SDK call (free endpoint)."
+    },
+    {
+      "file": "src/libs/langchain-openai/src/tools/dalle.ts",
+      "function": "_call",
+      "line": 244,
+      "provider": "openai",
+      "method": "images.generate",
+      "must_detect": true,
+      "notes": "DALL-E image generation, parallel branch (Promise.all over Array.from({length: n}))."
+    },
+    {
+      "file": "src/libs/langchain-openai/src/tools/dalle.ts",
+      "function": "_call",
+      "line": 251,
+      "provider": "openai",
+      "method": "images.generate",
+      "must_detect": true,
+      "notes": "DALL-E image generation, single-image branch (n === 1)."
+    }
+  ],
+  "findings": [
+    {
+      "file": "src/libs/langchain-openai/src/tools/dalle.ts",
+      "function": "_call",
+      "line": 242,
+      "type": "unbatched_parallel",
+      "is_true_positive": true,
+      "notes": "Promise.all over Array.from({length: this.n}).map(() => this.client.images.generate(...)) fans out n parallel image-generation requests with identical params. The DALL-E API accepts n directly in a single request, so this is provably wasteful parallel fan-out."
+    }
+  ]
+}
