@@ -3,6 +3,7 @@
 **Source:** https://github.com/langchain-ai/langchainjs @ ed9925b5563bb7b35da68c6fa619f781cc55b701
 **Commit date:** 2026-05-11T23:04:49-07:00
 **License:** MIT (upstream LICENSE preserved at `src/libs/langchain-openai/LICENSE`)
+**Path rewrite:** Upstream lives at `libs/providers/langchain-openai/...`; we drop the `providers/` segment when vendoring, so files land under `src/libs/langchain-openai/...` here. Compare `src/libs/langchain-openai/src/<path>` in this fixture against `libs/providers/langchain-openai/src/<path>` in the upstream repo at the pinned SHA.
 **Scope:** Wrapper-heavy OpenAI SDK usage from the LangChain integration. Tests the scanner's ability to detect leaf SDK call sites (`chat.completions.create`, `responses.create`, `embeddings.create`, `completions.create`, `images.generate`, `moderations.create`) deep inside multi-class inheritance chains (BaseChatOpenAI → ChatOpenAICompletions / ChatOpenAIResponses), and to optionally follow multi-hop helper chains (Runnable.invoke → ChatModel → SDK call) back to the underlying provider call.
 
 ## Files vendored
