@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "fixtureSlug": "dynamic-fetch-urls",
+  "endpoints": [
+    {
+      "file": "src/openai-client.ts",
+      "function": "chatCompletion",
+      "line": 7,
+      "provider": "openai",
+      "method": "POST",
+      "must_detect": true,
+      "notes": "A2: template literal with OPENAI_BASE const"
+    },
+    {
+      "file": "src/openai-client.ts",
+      "function": "embedText",
+      "line": 19,
+      "provider": "openai",
+      "method": "POST",
+      "must_detect": true,
+      "notes": "A2: template literal with OPENAI_BASE const"
+    },
+    {
+      "file": "src/anthropic-client.ts",
+      "function": "complete",
+      "line": 7,
+      "provider": "anthropic",
+      "method": "POST",
+      "must_detect": true,
+      "notes": "A2: template literal with ANTHROPIC_BASE const"
+    },
+    {
+      "file": "src/anthropic-client.ts",
+      "function": "countTokens",
+      "line": 21,
+      "provider": "anthropic",
+      "method": "POST",
+      "must_detect": true,
+      "notes": "A2: template literal with ANTHROPIC_BASE const, distinct URL path"
+    }
+  ],
+  "findings": []
+}
