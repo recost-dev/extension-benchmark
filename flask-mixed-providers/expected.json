@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "fixtureSlug": "flask-mixed-providers",
+  "endpoints": [
+    {
+      "file": "src/providers/openai_helper.py",
+      "function": "complete",
+      "line": 12,
+      "provider": "openai",
+      "method": "chat.completions.create",
+      "must_detect": true
+    },
+    {
+      "file": "src/providers/openai_helper.py",
+      "function": "complete_with_system",
+      "line": 20,
+      "provider": "openai",
+      "method": "chat.completions.create",
+      "must_detect": true
+    },
+    {
+      "file": "src/providers/anthropic_helper.py",
+      "function": "summarize",
+      "line": 11,
+      "provider": "anthropic",
+      "method": "messages.create",
+      "must_detect": true
+    },
+    {
+      "file": "src/providers/anthropic_helper.py",
+      "function": "summarize_with_style",
+      "line": 20,
+      "provider": "anthropic",
+      "method": "messages.create",
+      "must_detect": true
+    },
+    {
+      "file": "src/providers/cohere_helper.py",
+      "function": "classify_raw",
+      "line": 12,
+      "provider": "cohere",
+      "method": "requests.post",
+      "must_detect": true,
+      "notes": "Raw HTTP via requests.post — provider attribution from URL host api.cohere.ai (A2)."
+    },
+    {
+      "file": "src/providers/cohere_helper.py",
+      "function": "embed_raw",
+      "line": 30,
+      "provider": "cohere",
+      "method": "requests.post",
+      "must_detect": true,
+      "notes": "Raw HTTP via requests.post — provider attribution from URL host api.cohere.ai (A2)."
+    },
+    {
+      "file": "src/batch.py",
+      "function": "embed_each",
+      "line": 20,
+      "provider": "openai",
+      "method": "embeddings.create",
+      "must_detect": true,
+      "notes": "OpenAI embeddings call inside a for loop — also flagged as n_plus_one finding."
+    }
+  ],
+  "findings": [
+    {
+      "file": "src/batch.py",
+      "function": "embed_each",
+      "line": 20,
+      "type": "n_plus_one",
+      "is_true_positive": true,
+      "notes": "Per-item embedding call inside a for loop — should be batched into a single embeddings.create call with a list input."
+    },
+    {
+      "file": "src/providers/anthropic_helper.py",
+      "line": 7,
+      "type": "batch",
+      "is_true_positive": true,
+      "notes": "Multiple Anthropic calls clustered close together — detector flags the cluster anchored at the client construction line."
+    }
+  ]
+}
