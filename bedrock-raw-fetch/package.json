@@ -1,0 +1,14 @@
+{
+  "name": "bedrock-raw-fetch-fixture",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Hand-crafted AWS Bedrock fixture (SDK v3 + raw fetch) for the recost benchmark",
+  "main": "src/index.ts",
+  "dependencies": {
+    "@aws-sdk/client-bedrock-runtime": "^3.600.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "@types/node": "^20.10.0"
+  }
+}
