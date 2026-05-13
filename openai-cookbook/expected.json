@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "fixtureSlug": "openai-cookbook",
+  "endpoints": [
+    {
+      "file": "src/chat_completions_basic.py",
+      "function": "simple_completion",
+      "line": 19,
+      "provider": "openai",
+      "method": "chat.completions.create",
+      "must_detect": true
+    },
+    {
+      "file": "src/chat_completions_basic.py",
+      "function": "pirate_explainer",
+      "line": 34,
+      "provider": "openai",
+      "method": "chat.completions.create",
+      "must_detect": true
+    },
+    {
+      "file": "src/chat_completions_basic.py",
+      "function": "few_shot_translation",
+      "line": 46,
+      "provider": "openai",
+      "method": "chat.completions.create",
+      "must_detect": true
+    },
+    {
+      "file": "src/chat_completions_function_calling.py",
+      "function": "chat_completion_request",
+      "line": 19,
+      "provider": "openai",
+      "method": "chat.completions.create",
+      "must_detect": true
+    },
+    {
+      "file": "src/chat_completions_function_calling.py",
+      "function": "loop_back_function_result",
+      "line": 121,
+      "provider": "openai",
+      "method": "chat.completions.create",
+      "must_detect": true
+    },
+    {
+      "file": "src/chat_completions_function_calling.py",
+      "function": "loop_back_function_result",
+      "line": 146,
+      "provider": "openai",
+      "method": "chat.completions.create",
+      "must_detect": true,
+      "notes": "Inside `if tool_calls:` branch — scanner classifies as conditional."
+    },
+    {
+      "file": "src/embeddings_long_inputs.py",
+      "function": "get_embedding",
+      "line": 29,
+      "provider": "openai",
+      "method": "embeddings.create",
+      "must_detect": true
+    },
+    {
+      "file": "src/get_embeddings_from_dataset.py",
+      "function": "get_embedding",
+      "line": 24,
+      "provider": "openai",
+      "method": "embeddings.create",
+      "must_detect": true,
+      "notes": "Invoked once per dataframe row via `df.combined.apply(...)` in `main`."
+    },
+    {
+      "file": "src/image_generation.py",
+      "function": "generate_basic_image",
+      "line": 24,
+      "provider": "openai",
+      "method": "images.generate",
+      "must_detect": true
+    },
+    {
+      "file": "src/image_generation.py",
+      "function": "generate_custom_image",
+      "line": 42,
+      "provider": "openai",
+      "method": "images.generate",
+      "must_detect": true
+    },
+    {
+      "file": "src/image_generation.py",
+      "function": "generate_transparent_image",
+      "line": 63,
+      "provider": "openai",
+      "method": "images.generate",
+      "must_detect": true
+    },
+    {
+      "file": "src/image_generation.py",
+      "function": "edit_image",
+      "line": 85,
+      "provider": "openai",
+      "method": "images.edit",
+      "must_detect": true
+    },
+    {
+      "file": "src/image_generation.py",
+      "function": "edit_with_mask",
+      "line": 105,
+      "provider": "openai",
+      "method": "images.edit",
+      "must_detect": true
+    },
+    {
+      "file": "src/streaming.py",
+      "function": "non_streaming_count_to_100",
+      "line": 17,
+      "provider": "openai",
+      "method": "chat.completions.create",
+      "must_detect": true
+    },
+    {
+      "file": "src/streaming.py",
+      "function": "basic_stream",
+      "line": 34,
+      "provider": "openai",
+      "method": "chat.completions.create",
+      "must_detect": true,
+      "notes": "stream=True"
+    },
+    {
+      "file": "src/streaming.py",
+      "function": "streaming_count_to_100",
+      "line": 51,
+      "provider": "openai",
+      "method": "chat.completions.create",
+      "must_detect": true,
+      "notes": "stream=True"
+    },
+    {
+      "file": "src/streaming.py",
+      "function": "streaming_with_usage",
+      "line": 79,
+      "provider": "openai",
+      "method": "chat.completions.create",
+      "must_detect": true,
+      "notes": "stream=True with stream_options.include_usage"
+    }
+  ],
+  "findings": []
+}
