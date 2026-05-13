@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "fixtureSlug": "bedrock-raw-fetch",
+  "endpoints": [
+    {
+      "file": "src/bedrock-client.ts",
+      "function": "invokeClaude",
+      "line": 29,
+      "provider": "aws-bedrock",
+      "method": "client.send",
+      "must_detect": true,
+      "notes": "AWS SDK v3 InvokeModelCommand via BedrockRuntimeClient.send()."
+    },
+    {
+      "file": "src/bedrock-client.ts",
+      "function": "converseWithClaude",
+      "line": 40,
+      "provider": "aws-bedrock",
+      "method": "client.send",
+      "must_detect": true,
+      "notes": "AWS SDK v3 ConverseCommand via BedrockRuntimeClient.send()."
+    },
+    {
+      "file": "src/raw-fetch-client.ts",
+      "function": "invokeViaRawFetch",
+      "line": 28,
+      "provider": "aws-bedrock",
+      "method": "fetch",
+      "must_detect": true,
+      "notes": "Raw fetch() POST to bedrock-runtime.<region>.amazonaws.com — host-based provider attribution."
+    },
+    {
+      "file": "src/raw-fetch-client.ts",
+      "function": "converseViaRawFetch",
+      "line": 45,
+      "provider": "aws-bedrock",
+      "method": "fetch",
+      "must_detect": true,
+      "notes": "Raw fetch() POST to bedrock-runtime converse endpoint — host-based provider attribution."
+    }
+  ],
+  "findings": []
+}
