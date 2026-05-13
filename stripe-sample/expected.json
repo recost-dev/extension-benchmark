@@ -153,6 +153,38 @@
       "method": "subscriptions.create",
       "must_detect": true,
       "notes": "POST /create-subscription — stripe.subscriptions.create"
+    },
+    {
+      "file": "src/custom-payment-flow/server.js",
+      "line": 54,
+      "provider": "stripe",
+      "method": "tax.calculations.create",
+      "must_detect": true,
+      "notes": "calculate_tax helper — stripe.tax.calculations.create"
+    },
+    {
+      "file": "src/custom-payment-flow/server.js",
+      "line": 135,
+      "provider": "stripe",
+      "method": "customers.create",
+      "must_detect": true,
+      "notes": "POST /create-payment-intent (customer_balance branch) — stripe.customers.create"
+    },
+    {
+      "file": "src/custom-payment-flow/server.js",
+      "line": 151,
+      "provider": "stripe",
+      "method": "paymentIntents.create",
+      "must_detect": true,
+      "notes": "POST /create-payment-intent — stripe.paymentIntents.create"
+    },
+    {
+      "file": "src/custom-payment-flow/server.js",
+      "line": 168,
+      "provider": "stripe",
+      "method": "paymentIntents.retrieve",
+      "must_detect": true,
+      "notes": "GET /payment/next — stripe.paymentIntents.retrieve"
     }
   ],
   "findings": []
