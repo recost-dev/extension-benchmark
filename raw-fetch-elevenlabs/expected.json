@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "fixtureSlug": "raw-fetch-elevenlabs",
+  "endpoints": [
+    {
+      "file": "src/tts-service.ts",
+      "function": "speak",
+      "line": 6,
+      "provider": "elevenlabs",
+      "method": "POST",
+      "must_detect": true,
+      "notes": "A7: host classification (text-to-speech). Template ${voiceId} not foldable but host is static; URL-path lookup fails on parameterized path so methodSignature falls back to method=POST."
+    },
+    {
+      "file": "src/tts-service.ts",
+      "function": "transcribe",
+      "line": 21,
+      "provider": "elevenlabs",
+      "method": "fetch",
+      "must_detect": true,
+      "notes": "A7: literal URL, host classification + URL-path lookup (speech-to-text) — scanner emits methodSignature=\"fetch\""
+    },
+    {
+      "file": "src/tts-service.ts",
+      "function": "listVoices",
+      "line": 30,
+      "provider": "elevenlabs",
+      "method": "fetch",
+      "must_detect": true,
+      "notes": "A7: literal URL, host classification + URL-path lookup (voices — free per fingerprint) — scanner emits methodSignature=\"fetch\""
+    }
+  ],
+  "findings": []
+}
