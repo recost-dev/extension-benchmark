@@ -28,7 +28,7 @@ bedrock-raw-fetch/
     utils/log.ts              # Logger stub
 ```
 
-11 TypeScript files, 4 expected endpoints (2 SDK + 2 raw-fetch), 0 expected findings.
+12 TypeScript files, 4 expected endpoints (2 SDK + 2 raw-fetch), 0 expected findings.
 
 ## Why this fixture exists
 
