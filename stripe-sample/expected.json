@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "fixtureSlug": "stripe-sample",
+  "endpoints": [
+    {
+      "file": "src/server.js",
+      "line": 45,
+      "provider": "stripe",
+      "method": "prices.retrieve",
+      "must_detect": true,
+      "notes": "GET /config — stripe.prices.retrieve"
+    },
+    {
+      "file": "src/server.js",
+      "line": 57,
+      "provider": "stripe",
+      "method": "checkout.sessions.retrieve",
+      "must_detect": true,
+      "notes": "GET /checkout-session — stripe.checkout.sessions.retrieve"
+    },
+    {
+      "file": "src/server.js",
+      "line": 73,
+      "provider": "stripe",
+      "method": "checkout.sessions.create",
+      "must_detect": true,
+      "notes": "POST /create-checkout-session — stripe.checkout.sessions.create"
+    },
+    {
+      "file": "src/subscriptions/server.js",
+      "line": 70,
+      "provider": "stripe",
+      "method": "prices.list",
+      "must_detect": true,
+      "notes": "GET /config — stripe.prices.list"
+    },
+    {
+      "file": "src/subscriptions/server.js",
+      "line": 83,
+      "provider": "stripe",
+      "method": "customers.create",
+      "must_detect": true,
+      "notes": "POST /create-customer — stripe.customers.create"
+    },
+    {
+      "file": "src/subscriptions/server.js",
+      "line": 103,
+      "provider": "stripe",
+      "method": "subscriptions.create",
+      "must_detect": true,
+      "notes": "POST /create-subscription — stripe.subscriptions.create"
+    },
+    {
+      "file": "src/subscriptions/server.js",
+      "line": 125,
+      "provider": "stripe",
+      "method": "subscriptions.retrieve",
+      "must_detect": true,
+      "notes": "GET /invoice-preview — stripe.subscriptions.retrieve"
+    },
+    {
+      "file": "src/subscriptions/server.js",
+      "line": 129,
+      "provider": "stripe",
+      "method": "invoices.retrieveUpcoming",
+      "must_detect": true,
+      "notes": "GET /invoice-preview — stripe.invoices.retrieveUpcoming"
+    },
+    {
+      "file": "src/subscriptions/server.js",
+      "line": 144,
+      "provider": "stripe",
+      "method": "subscriptions.del",
+      "must_detect": true,
+      "notes": "POST /cancel-subscription — stripe.subscriptions.del"
+    },
+    {
+      "file": "src/subscriptions/server.js",
+      "line": 156,
+      "provider": "stripe",
+      "method": "subscriptions.retrieve",
+      "must_detect": true,
+      "notes": "POST /update-subscription — stripe.subscriptions.retrieve"
+    },
+    {
+      "file": "src/subscriptions/server.js",
+      "line": 159,
+      "provider": "stripe",
+      "method": "subscriptions.update",
+      "must_detect": true,
+      "notes": "POST /update-subscription — stripe.subscriptions.update"
+    },
+    {
+      "file": "src/subscriptions/server.js",
+      "line": 179,
+      "provider": "stripe",
+      "method": "subscriptions.list",
+      "must_detect": true,
+      "notes": "GET /subscriptions — stripe.subscriptions.list"
+    },
+    {
+      "file": "src/subscriptions/server.js",
+      "line": 227,
+      "provider": "stripe",
+      "method": "paymentIntents.retrieve",
+      "must_detect": true,
+      "notes": "POST /webhook (invoice.payment_succeeded branch) — stripe.paymentIntents.retrieve"
+    },
+    {
+      "file": "src/subscriptions/server.js",
+      "line": 230,
+      "provider": "stripe",
+      "method": "subscriptions.update",
+      "must_detect": true,
+      "notes": "POST /webhook (invoice.payment_succeeded branch) — stripe.subscriptions.update"
+    },
+    {
+      "file": "src/usage-based/server.js",
+      "line": 61,
+      "provider": "stripe",
+      "method": "customers.create",
+      "must_detect": true,
+      "notes": "POST /create-customer — stripe.customers.create"
+    },
+    {
+      "file": "src/usage-based/server.js",
+      "line": 73,
+      "provider": "stripe",
+      "method": "billing.meters.create",
+      "must_detect": true,
+      "notes": "POST /create-meter — stripe.billing.meters.create"
+    },
+    {
+      "file": "src/usage-based/server.js",
+      "line": 88,
+      "provider": "stripe",
+      "method": "v2.billing.meterEvents.create",
+      "must_detect": true,
+      "notes": "POST /create-meter-event — stripe.v2.billing.meterEvents.create"
+    },
+    {
+      "file": "src/usage-based/server.js",
+      "line": 103,
+      "provider": "stripe",
+      "method": "prices.create",
+      "must_detect": true,
+      "notes": "POST /create-price — stripe.prices.create"
+    },
+    {
+      "file": "src/usage-based/server.js",
+      "line": 123,
+      "provider": "stripe",
+      "method": "subscriptions.create",
+      "must_detect": true,
+      "notes": "POST /create-subscription — stripe.subscriptions.create"
+    }
+  ],
+  "findings": []
+}
