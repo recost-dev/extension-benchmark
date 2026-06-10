@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "fixtureSlug": "barrel-wildcard",
+  "endpoints": [
+    {
+      "file": "src/api.ts",
+      "function": "ask",
+      "line": 6,
+      "provider": "openai",
+      "method": "chat.completions.create",
+      "must_detect": true,
+      "notes": "A3: leaf SDK call."
+    },
+    {
+      "file": "src/consumer.ts",
+      "function": "handle",
+      "line": 4,
+      "provider": "openai",
+      "method": "chat.completions.create",
+      "must_detect": true,
+      "notes": "A3: wildcard re-export `export * from \"./api\"`; consumer's `ask(q)` resolves to openai (1 hop through index.ts)."
+    }
+  ],
+  "findings": []
+}

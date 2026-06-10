@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "fixtureSlug": "barrel-aliased-reexport",
+  "endpoints": [
+    {
+      "file": "src/api.ts",
+      "function": "_internalAsk",
+      "line": 6,
+      "provider": "openai",
+      "method": "chat.completions.create",
+      "must_detect": true,
+      "notes": "A3: leaf SDK call; exported as `_internalAsk`."
+    },
+    {
+      "file": "src/consumer.ts",
+      "function": "handle",
+      "line": 4,
+      "provider": "openai",
+      "method": "chat.completions.create",
+      "must_detect": true,
+      "notes": "A3: aliased re-export `export { _internalAsk as ask }`; consumer's `ask(q)` resolves to openai (1 hop through index.ts)."
+    }
+  ],
+  "findings": []
+}

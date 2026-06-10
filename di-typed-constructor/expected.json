@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "fixtureSlug": "di-typed-constructor",
+  "endpoints": [
+    {
+      "file": "src/service.ts",
+      "function": "summarize",
+      "line": 7,
+      "provider": "openai",
+      "method": "chat.completions.create",
+      "must_detect": true,
+      "notes": "A5: `this.ai` typed via `constructor(private readonly ai: OpenAI)`; call resolves to openai (same-file origin)."
+    }
+  ],
+  "findings": []
+}

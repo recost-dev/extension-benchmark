@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "fixtureSlug": "factory-in-file",
+  "endpoints": [
+    {
+      "file": "src/client.ts",
+      "function": "ask",
+      "line": 10,
+      "provider": "openai",
+      "method": "chat.completions.create",
+      "must_detect": true,
+      "notes": "A5: `client` obtained from same-file `makeClient(): OpenAI` factory; call resolves to openai (same-file origin)."
+    }
+  ],
+  "findings": []
+}
