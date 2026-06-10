@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "fixtureSlug": "barrel-default",
+  "endpoints": [
+    {
+      "file": "src/api.ts",
+      "function": "ask",
+      "line": 6,
+      "provider": "openai",
+      "method": "chat.completions.create",
+      "must_detect": true,
+      "notes": "A3: leaf SDK call in an `export default` function."
+    },
+    {
+      "file": "src/consumer.ts",
+      "function": "handle",
+      "line": 4,
+      "provider": "openai",
+      "method": "chat.completions.create",
+      "must_detect": true,
+      "notes": "A3: default re-export `export { default } from \"./api\"`; consumer's default-imported `ask(q)` resolves to openai (1 hop through index.ts)."
+    }
+  ],
+  "findings": []
+}
